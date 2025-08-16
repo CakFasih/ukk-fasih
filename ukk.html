@@ -1,0 +1,78 @@
+<html>
+<head>
+    <!-- Menyertakan Tailwind CSS dari CDN untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Fungsi untuk melakukan perhitungan berdasarkan operasi yang dipilih
+        function calculate(operation) {
+            // Mengambil nilai dari input angka1 dan angka2, kemudian mengubahnya menjadi float
+            const angka1 = parseFloat(document.getElementById('angka1').value);
+            const angka2 = parseFloat(document.getElementById('angka2').value);
+            let hasil; // Variabel untuk menyimpan hasil perhitungan
+
+            // Memeriksa apakah input tidak valid (bukan angka)
+            if (isNaN(angka1) || isNaN(angka2)) {
+                hasil = "Input tidak valid"; // Menetapkan pesan kesalahan jika input tidak valid
+            } else {
+                // Melakukan perhitungan berdasarkan operasi yang dipilih
+                switch (operation) {
+                    case '+':
+                        hasil = angka1 + angka2; // Penjumlahan
+                        break;
+                    case '-':
+                        hasil = angka1 - angka2; // Pengurangan
+                        break;
+                    case '*':
+                        hasil = angka1 * angka2; // Perkalian
+                        break;
+                    case '/':
+                        // Memeriksa pembagian dengan nol
+                        if (angka2 === 0) {
+                            hasil = "error"; // Menetapkan pesan kesalahan jika pembagi nol
+                        } else {
+                            hasil = angka1 / angka2; // Pembagian
+                        }
+                        break;
+                }
+            }
+
+            // Menampilkan hasil perhitungan di input hasil
+            document.getElementById('hasil').value = hasil;
+        }
+    </script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-500 to-purple-600">
+    <!-- Menampilkan nama pembuat di sudut kanan atas -->
+    <div class="absolute top-4 right-4 text-white font-semibold">
+        M.Fasihul Lisan
+    </div>
+    <!-- Kontainer utama untuk kalkulator -->
+    <div class=" p-8 rounded-lg shadow-lg max-w-md w-full" style="background-color: grey;">
+        <div class="mb-6">
+            <!-- Label dan input untuk angka pertama -->
+            <label for="angka1" class="block text-lg font-semibold text-gray-700">Angka 1</label>
+            <input type="text" id="angka1" class="mt-2 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+        </div>
+        <div class="mb-6">
+            <!-- Label dan input untuk angka kedua -->
+            <label for="angka2" class="block text-lg font-semibold text-gray-700">Angka 2</label>
+            <input type="text" id="angka2" class="mt-2 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+        </div>
+        <div class="flex justify-between mb-6">
+            <!-- Tombol untuk operasi penjumlahan -->
+            <button onclick="calculate('+')" class="w-12 h-12 flex items-center justify-center bg-blue-500 text-white rounded-md shadow-md hover:bg-blue-600 transition duration-300 text-lg font-medium">+</button>
+            <!-- Tombol untuk operasi pengurangan -->
+            <button onclick="calculate('-')" class="w-12 h-12 flex items-center justify-center bg-red-500 text-white rounded-md shadow-md hover:bg-red-600 transition duration-300 text-lg font-medium">-</button>
+            <!-- Tombol untuk operasi perkalian -->
+            <button onclick="calculate('*')" class="w-12 h-12 flex items-center justify-center bg-green-500 text-white rounded-md shadow-md hover:bg-green-600 transition duration-300 text-lg font-medium">*</button>
+            <!-- Tombol untuk operasi pembagian -->
+            <button onclick="calculate('/')" class="w-12 h-12 flex items-center justify-center bg-yellow-500 text-white rounded-md shadow-md hover:bg-yellow-600 transition duration-300 text-lg font-medium">/</button>
+        </div>
+        <div>
+            <!-- Label dan input untuk menampilkan hasil -->
+            <label for="hasil" class="block text-lg font-semibold text-gray-700">Hasil :</label>
+            <input type="text" id="hasil" class="mt-2 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" readonly>
+        </div>
+    </div>
+</body>
+</html>
